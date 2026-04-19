@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shaheer Aqeel — Computer Science, LUMS</title>
+<meta name="description" content="Shaheer Aqeel — Computer Science student at LUMS. Computer vision, machine learning, backend engineering." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:        #14110e;
+    --paper-deep:   #1e1a15;
+    --ink:          #f0e9dc;
+    --ink-soft:     #c9bfaf;
+    --ink-mute:     #8a7f6f;
+    --accent:       #e8683f;
+    --accent-deep:  #f48a5d;
+    --rule:         #322c24;
+    --highlight:    #4a3a1a;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.18;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.85  0 0 0 0.4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .topbar{
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    background: linear-gradient(to bottom, rgba(20,17,14,0.9), rgba(20,17,14,0));
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .topbar .brand{ font-weight: 600; color: var(--ink); }
+  .topbar nav{ display: flex; gap: 28px; }
+  .topbar nav a{
+    color: var(--ink-soft);
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 2px;
+    transition: color .2s;
+  }
+  .topbar nav a:hover{ color: var(--accent); }
+  .topbar nav a::after{
+    content:""; position:absolute; left:0; bottom:-2px;
+    width: 0; height: 1px; background: var(--accent);
+    transition: width .3s ease;
+  }
+  .topbar nav a:hover::after{ width: 100%; }
+
+  .wrap{
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  section{
+    padding: 100px 0 60px;
+    position: relative;
+  }
+  section + section{ border-top: 1px solid var(--rule); }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent-deep);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 28px; height: 1px;
+    background: var(--accent-deep);
+  }
+
+  .hero{
+    min-height: 100vh;
+    padding: 140px 0 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-grid{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+  }
+
+  .hero h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(56px, 11vw, 168px);
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+  .hero h1 em{
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .hero h1 .dot{ color: var(--accent); }
+
+  .hero-meta{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    text-align: right;
+    white-space: nowrap;
+    padding-bottom: 14px;
+  }
+  .hero-meta span{ display: block; margin-bottom: 4px; }
+  .hero-meta span strong{ color: var(--ink); font-weight: 500; }
+
+  .hero-lede{
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+    padding-top: 40px;
+    border-top: 1px solid var(--rule);
+  }
+  .hero-lede .side{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    line-height: 1.8;
+  }
+  .hero-lede .side strong{
+    color: var(--ink);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .hero-lede .copy{
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.45;
+    color: var(--ink-soft);
+    letter-spacing: -0.01em;
+  }
+  .hero-lede .copy em{
+    font-style: italic;
+    color: var(--accent);
+    background: linear-gradient(to top, var(--highlight) 30%, transparent 30%);
+    padding: 0 2px;
+  }
+
+  .scroll-hint{
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .scroll-hint::before{
+    content:"";
+    width: 1px; height: 40px;
+    background: var(--ink-mute);
+    animation: drip 2s ease-in-out infinite;
+  }
+  @keyframes drip{
+    0%,100%{ transform: scaleY(0.2); transform-origin: top; }
+    50%   { transform: scaleY(1);   transform-origin: top; }
+  }
+
+  .sec-head{
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+    align-items: baseline;
+  }
+  .sec-head .num{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    padding-top: 18px;
+    border-top: 1px solid var(--ink);
+  }
+  .sec-head h2{
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .sec-head h2 em{
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .exp-list{ border-top: 1px solid var(--ink); }
+  .exp-item{
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    gap: 40px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+    transition: background .25s ease;
+    position: relative;
+  }
+  .exp-item:hover{
+    background: var(--paper-deep);
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .exp-item:hover .exp-role{ color: var(--accent); }
+
+  .exp-date{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+    padding-top: 8px;
+  }
+  .exp-body h3{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 4px;
+    transition: color .25s;
+  }
+  .exp-body h3 .exp-role{
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-mute);
+    transition: color .25s;
+  }
+  .exp-meta{
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent-deep);
+  }
+  .exp-meta a{
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+  }
+  .exp-meta a:hover{ color: var(--accent); }
+  .exp-body ul{
+    list-style: none;
+    margin-top: 14px;
+  }
+  .exp-body ul li{
+    padding-left: 22px;
+    position: relative;
+    margin-bottom: 6px;
+    color: var(--ink-soft);
+    max-width: 620px;
+    font-size: 15px;
+  }
+  .exp-body ul li::before{
+    content:"→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .exp-tag{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-deep);
+    padding: 6px 10px;
+    border: 1px solid var(--accent-deep);
+    border-radius: 2px;
+    white-space: nowrap;
+    align-self: start;
+    margin-top: 10px;
+  }
+
+  .proj-grid{
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+  }
+  .proj{
+    background: var(--paper-deep);
+    padding: 36px 32px;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, border-color .4s;
+    border: 1px solid var(--rule);
+  }
+  .proj:hover{
+    transform: translateY(-4px);
+    box-shadow: 12px 12px 0 var(--ink);
+    border-color: var(--ink);
+  }
+  .proj .proj-num{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .proj h3{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .proj h3 em{ font-style: italic; color: var(--accent); font-weight: 400; }
+  .proj p{
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .proj .tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+  }
+  .proj .tags span{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    padding: 4px 8px;
+    background: var(--paper);
+    border-radius: 2px;
+  }
+  .proj .link{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-deep);
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 16px;
+    border-bottom: 1px solid var(--accent-deep);
+    padding-bottom: 2px;
+  }
+  .proj .link:hover{ color: var(--accent); border-color: var(--accent); }
+
+  .proj.w-7{ grid-column: span 7; }
+  .proj.w-5{ grid-column: span 5; }
+  .proj.w-6{ grid-column: span 6; }
+  .proj.w-12{ grid-column: span 12; }
+
+  .proj.feature{
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .proj.feature .proj-num{ color: rgba(20,17,14,0.55); }
+  .proj.feature h3{ color: var(--paper); }
+  .proj.feature h3 em{ color: var(--accent); }
+  .proj.feature p{ color: rgba(20,17,14,0.78); }
+  .proj.feature .tags span{
+    background: rgba(20,17,14,0.1);
+    color: rgba(20,17,14,0.7);
+  }
+  .proj.feature .link{ color: var(--accent-deep); border-color: var(--accent-deep); }
+  .proj.feature:hover{ box-shadow: 12px 12px 0 var(--accent); border-color: var(--accent); }
+
+  .split{
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+  }
+
+  .awards{ list-style: none; }
+  .awards li{
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: baseline;
+  }
+  .awards li:first-child{ border-top: 1px solid var(--ink); }
+  .awards h4{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .awards h4 span{
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink-mute);
+    margin-top: 2px;
+  }
+  .awards .yr{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-deep);
+    letter-spacing: 0.1em;
+  }
+
+  .edu-card{
+    background: var(--paper-deep);
+    padding: 36px;
+    border-radius: 2px;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+  }
+  .edu-card h3{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .edu-card .deg{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-deep);
+    margin-bottom: 20px;
+  }
+  .edu-card .courses{
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .edu-card .courses strong{
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .skills-wrap{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .skills-wrap h3{
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 32px;
+    letter-spacing: -0.02em;
+    color: var(--ink-mute);
+  }
+  .skills-tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .skills-tags span{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 10px 16px;
+    background: transparent;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    border-radius: 2px;
+    transition: all .25s ease;
+    cursor: default;
+  }
+  .skills-tags span:hover{
+    background: var(--ink);
+    color: var(--paper);
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--accent);
+  }
+  .skills-tags span.primary{
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .skills-tags span.primary:hover{
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+
+  .contact{
+    padding: 140px 0 100px;
+    position: relative;
+  }
+  .contact h2{
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(48px, 9vw, 140px);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    margin-bottom: 40px;
+    max-width: 1000px;
+  }
+  .contact h2 em{
+    font-style: italic;
+    color: var(--accent);
+  }
+  .contact-links{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    border-top: 1px solid var(--ink);
+  }
+  .contact-links a{
+    padding: 28px 20px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    color: var(--ink);
+    transition: all .25s;
+  }
+  .contact-links a:nth-child(odd){
+    border-right: 1px solid var(--rule);
+  }
+  .contact-links a:hover{
+    background: var(--ink);
+    color: var(--paper);
+    padding-left: 32px;
+  }
+  .contact-links a:hover .ch-label{ color: rgba(20,17,14,0.6); }
+  .contact-links a:hover .ch-arrow{ color: var(--accent); transform: translateX(6px); }
+  .contact-links .ch-label{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .contact-links .ch-val{
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .contact-links .ch-arrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    color: var(--ink-mute);
+    transition: all .25s;
+  }
+
+  footer{
+    border-top: 1px solid var(--rule);
+    padding: 30px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .reveal{
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero h1, .hero-meta, .hero-lede > *{
+    opacity: 0;
+    animation: rise 1s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero h1{ animation-delay: .1s; }
+  .hero-meta{ animation-delay: .35s; }
+  .hero-lede > *:nth-child(1){ animation-delay: .55s; }
+  .hero-lede > *:nth-child(2){ animation-delay: .7s; }
+
+  @keyframes rise{
+    from{ opacity: 0; transform: translateY(32px); }
+    to  { opacity: 1; transform: translateY(0); }
+  }
+
+  ::selection{ background: var(--accent); color: var(--paper); }
+
+  @media (max-width: 860px){
+    .topbar{ padding: 16px 20px; }
+    .topbar nav{ gap: 16px; }
+    .topbar nav a:nth-child(n+3){ display:none; }
+    .wrap{ padding: 0 20px; }
+    section{ padding: 70px 0 40px; }
+    .hero{ padding: 110px 0 60px; }
+    .hero-grid{ grid-template-columns: 1fr; gap: 24px; }
+    .hero-meta{ text-align: left; padding-bottom: 0; }
+    .hero-lede{ grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
+    .scroll-hint{ display: none; }
+    .sec-head{ grid-template-columns: 1fr; gap: 12px; margin-bottom: 40px; }
+    .sec-head .num{ padding-top: 12px; }
+    .exp-item{ grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
+    .exp-item:hover{ padding-left: 0; padding-right: 0; }
+    .proj.w-7, .proj.w-5, .proj.w-6, .proj.w-12{ grid-column: span 12; }
+    .split{ grid-template-columns: 1fr; gap: 50px; }
+    .skills-wrap{ grid-template-columns: 1fr; gap: 24px; }
+    .contact-links{ grid-template-columns: 1fr; }
+    .contact-links a:nth-child(odd){ border-right: none; }
+    .contact-links a:hover{ padding-left: 20px; }
+    footer{ flex-direction: column; gap: 8px; padding: 24px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Karachi/Lahore</div>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#awards">Awards</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <h1>Shaheer<br/><em>Aqeel</em><span class="dot">.</span></h1>
+      <div class="hero-meta">
+        <span><strong>B.Sc. Computer Science</strong></span>
+        <span>LUMS · 2022 — 2026</span>
+        <span>Lahore, Pakistan</span>
+        <span style="margin-top:14px; color: var(--accent-deep);">● Available — 2026</span>
+      </div>
+    </div>
+
+    <div class="hero-lede">
+      <div class="side">
+        <strong>Currently</strong>
+        Research at LUMS<br/>Computer Vision &amp; Graphics Lab
+        <br/><br/>
+        <strong>Focus</strong>
+        Computer vision<br/>Machine learning<br/>Backend engineering
+      </div>
+      <p class="copy">
+        A final-year computer science student building at the intersection of
+        <em>computer vision</em>, machine learning, and practical backend engineering —
+        with a side-quest for turning business cases into national-finalist pitches.
+      </p>
+    </div>
+  </div>
+
+  <div class="scroll-hint">scroll ↓</div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">01 / Experience</div>
+      <h2>Where I've <em>worked</em>.</h2>
+    </div>
+
+    <div class="exp-list reveal">
+      <div class="exp-item">
+        <div class="exp-date">Jan 2026 — Mar 2026</div>
+        <div class="exp-body">
+          <h3>Software Engineer <span class="exp-role">— Vettio</span></h3>
+          <div class="exp-meta">
+            <span>Part-time</span>
+            <span>Sydney, New South Wales, Australia · Remote</span>
+            <a href="https://vettio.com" target="_blank" rel="noopener">vettio.com ↗</a>
+          </div>
+          <ul>
+            <li>Worked directly on early-stage startup growth with the CEO and CTO.</li>
+            <li>Created an automated LinkedIn outreach platform for lead generation.</li>
+          </ul>
+        </div>
+        <div class="exp-tag">Startup</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Jun 2025 — Aug 2025</div>
+        <div class="exp-body">
+          <h3>AI Software Engineer <span class="exp-role">— Disrupt.com (formerly Gaditek)</span></h3>
+          <div class="exp-meta">
+            <span>Internship</span>
+            <span>Karāchi, Sindh, Pakistan · Hybrid</span>
+          </div>
+          <ul>
+            <li>Worked on building Vettio, an AI-powered platform connecting recruiters to candidates using voice agents.</li>
+            <li>Leveraged real-time APIs to cut down voice-agent latency by 100%.</li>
+            <li>Created resume enhancement and gap-analysis systems, increasing candidate retention by 30%.</li>
+          </ul>
+        </div>
+        <div class="exp-tag">AI</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Jul 2024 — Aug 2024</div>
+        <div class="exp-body">
+          <h3>Tech Consultant <span class="exp-role">— EY</span></h3>
+          <div class="exp-meta">
+            <span>Internship</span>
+            <span>Karāchi, Sindh, Pakistan · On-site</span>
+          </div>
+          <ul>
+            <li>Delivered SAP-based solutions for PARCO client, enabling data-driven decision-making via SAP HANA databases.</li>
+            <li>Designed JavaScript UIs on SAP Business Technology Platform, improving user efficiency by 25%.</li>
+          </ul>
+        </div>
+        <div class="exp-tag">Consulting</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Jun 2024 — Jul 2024</div>
+        <div class="exp-body">
+          <h3>Data Science Intern <span class="exp-role">— SGS</span></h3>
+          <div class="exp-meta">
+            <span>Internship</span>
+            <span>Karāchi, Sindh, Pakistan · On-site</span>
+          </div>
+          <ul>
+            <li>Developed a system to streamline certification processes for 700+ clients (3,000+ certifications), reducing processing time by 30%.</li>
+            <li>Built a cross-department ticket-sharing app, enhancing collaboration across 8 departments.</li>
+          </ul>
+        </div>
+        <div class="exp-tag">Data</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">2022 — Now</div>
+        <div class="exp-body">
+          <h3>Freelance <span class="exp-role">— Python Developer</span></h3>
+          <ul>
+            <li>Backend API development and automation testing for 50+ international clients.</li>
+            <li>Built automated workflows for 15+ clients across logistics, e-commerce, and data pipelines.</li>
+          </ul>
+        </div>
+        <div class="exp-tag">Freelance</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Ongoing</div>
+        <div class="exp-body">
+          <h3>LUMS CVGL <span class="exp-role">— Research Intern</span></h3>
+          <ul>
+            <li>Building an early-warning forest-fire detection system using computer vision.</li>
+            <li>Processing live PTZ camera feeds from 7 sites across northern Pakistan.</li>
+            <li>Deployed interactive dashboard at forestwatch.org.pk.</li>
+          </ul>
+        </div>
+        <div class="exp-tag">Research</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="awards">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">02 / Education &amp; Honours</div>
+      <h2>The <em>paper trail</em>.</h2>
+    </div>
+
+    <div class="split">
+      <div class="reveal">
+        <div class="eyebrow">Recognition</div>
+        <ul class="awards">
+          <li>
+            <h4>National Finalist — Battle of Minds<span>British American Tobacco · Top 3 of 600+ teams</span></h4>
+            <div class="yr">2024</div>
+          </li>
+          <li>
+            <h4>Academic Merit Scholarship<span>LUMS · Awarded to top 15 students</span></h4>
+            <div class="yr">2022 — 23</div>
+          </li>
+          <li>
+            <h4>National Finalist — PEAKathon<span>Procter &amp; Gamble · Team Lead, top 7 of 700 teams</span></h4>
+            <div class="yr">2023</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <div class="eyebrow">Education</div>
+        <div class="edu-card">
+          <h3>Lahore University of Management Sciences</h3>
+          <div class="deg">B.Sc. Computer Science · 2022 — 2026</div>
+          <div class="courses">
+            <strong>Relevant coursework</strong>
+            Software Engineering · Machine Learning · Computer Vision · Artificial Intelligence · Deep Learning · Data Science · Computer Systems · Discrete Math · Probability · Calculus II · Principles of Finance
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">03 / Selected Projects</div>
+      <h2>Things I've <em>built</em>.</h2>
+    </div>
+
+    <div class="proj-grid">
+      <article class="proj feature w-7 reveal">
+        <div class="proj-num"><span>Project — 01</span><span>Computer Vision</span></div>
+        <h3>Early-warning <em>forest fire</em> detection</h3>
+        <p>Live computer-vision pipeline over PTZ camera feeds at seven locations across northern Pakistan. Detections surface in real time on an interactive dashboard used by ground teams.</p>
+        <div class="tags"><span>Python</span><span>CV</span><span>PTZ Feeds</span><span>Dashboard</span></div>
+        <a class="link" href="https://forestwatch.org.pk/" target="_blank" rel="noopener">forestwatch.org.pk ↗</a>
+      </article>
+
+      <article class="proj w-5 reveal">
+        <div class="proj-num"><span>Project — 02</span><span>Deep Learning</span></div>
+        <h3>Automatic <em>licence plate</em> detection</h3>
+        <p>YOLOv6 for plate segmentation, custom PyTorch CNN for character recognition on speeding vehicles. Reached 93%+ test accuracy.</p>
+        <div class="tags"><span>PyTorch</span><span>YOLOv6</span><span>CNN</span></div>
+      </article>
+
+      <article class="proj w-6 reveal">
+        <div class="proj-num"><span>Project — 03</span><span>3D / AR</span></div>
+        <h3>Structure <em>from Motion</em></h3>
+        <p>Reconstructed 3D models of heritage sites from the Heritage Recon dataset using OpenCV and Open3D. Paired with a Flutter Android AR app for immersive visualisation.</p>
+        <div class="tags"><span>OpenCV</span><span>Open3D</span><span>Flutter</span><span>ARCore</span></div>
+      </article>
+
+      <article class="proj w-6 reveal">
+        <div class="proj-num"><span>Project — 04</span><span>NLP</span></div>
+        <h3>Urdu article <em>classification</em></h3>
+        <p>Scraped a custom Urdu news corpus, engineered tokenisation and stop-word pipelines that cut input length by 49%. Three classification models, each at 90%+ accuracy.</p>
+        <div class="tags"><span>NLP</span><span>Urdu</span><span>Scraping</span></div>
+      </article>
+
+      <article class="proj w-12 reveal">
+        <div class="proj-num"><span>Project — 05</span><span>LLMs / Automation</span></div>
+        <h3>Quilly AI <em>—</em> LLM-powered product descriptions for Amazon stores</h3>
+        <p>Automates custom product descriptions from Excel catalogues using LLMs, cutting ERP integration time by 40% for Amazon sellers. Built end-to-end: ingestion, prompt pipeline, and delivery layer.</p>
+        <div class="tags"><span>LLMs</span><span>Python</span><span>ERP</span><span>Automation</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">04 / Toolkit</div>
+      <h2>Stack &amp; <em>stuff</em>.</h2>
+    </div>
+
+    <div class="skills-wrap reveal">
+      <h3>A working set — not a laundry list.</h3>
+      <div class="skills-tags">
+        <span class="primary">Python</span>
+        <span class="primary">PyTorch</span>
+        <span class="primary">Computer Vision</span>
+        <span class="primary">Machine Learning</span>
+        <span>C / C++</span>
+        <span>JavaScript</span>
+        <span>OpenCV</span>
+        <span>Open3D</span>
+        <span>YOLO</span>
+        <span>Selenium</span>
+        <span>Flutter</span>
+        <span>SAP BTP</span>
+        <span>SAP HANA</span>
+        <span>LLMs</span>
+        <span>Automation</span>
+      </div>
+    </div>
+
+    <div class="skills-wrap reveal" style="margin-top: 60px;">
+      <h3>Off the clock.</h3>
+      <div class="skills-tags">
+        <span>Films</span>
+        <span>Reading</span>
+        <span>Guitar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow reveal">05 / Get in touch</div>
+    <h2 class="reveal">Let's build something <em>worth remembering</em>.</h2>
+
+    <div class="contact-links reveal">
+      <a href="mailto:shaheeraqeel15@gmail.com">
+        <div>
+          <span class="ch-label">Email</span>
+          <span class="ch-val">shaheeraqeel15@gmail.com</span>
+        </div>
+        <span class="ch-arrow">→</span>
+      </a>
+      <a href="tel:+923484679973">
+        <div>
+          <span class="ch-label">Phone</span>
+          <span class="ch-val">+92 348 4679973</span>
+        </div>
+        <span class="ch-arrow">→</span>
+      </a>
+      <a href="https://www.linkedin.com/in/shaheer-aqeel-7433451b3/" target="_blank" rel="noopener">
+        <div>
+          <span class="ch-label">LinkedIn</span>
+          <span class="ch-val">/in/shaheer-aqeel</span>
+        </div>
+        <span class="ch-arrow">↗</span>
+      </a>
+      <a href="https://github.com/Shell1500" target="_blank" rel="noopener">
+        <div>
+          <span class="ch-label">GitHub</span>
+          <span class="ch-val">github.com/Shell1500</span>
+        </div>
+        <span class="ch-arrow">↗</span>
+      </a>
+    </div>
+
+    <footer>
+      <span>© 2026 Shaheer Aqeel — Lahore, PK</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
